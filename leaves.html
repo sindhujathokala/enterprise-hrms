@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .add-btn, .back-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .add-btn {
+            background: #6c5ce7;
+        }
+
+        .back-btn {
+            background: #636e72;
+            margin-left: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .approve-btn {
+            background: #00b894;
+            color: white;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            background: #d63031;
+            color: white;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Leave Management</h1>
+
+    <a href="/leaves/apply" class="add-btn">
+        + Apply Leave
+    </a>
+
+    <a href="/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee Name</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for leave in leaves %}
+
+            <tr>
+
+                <td>{{ leave.id }}</td>
+
+                <td>{{ leave.name }}</td>
+
+                <td>{{ leave.leave_type }}</td>
+
+                <td>{{ leave.start_date }}</td>
+
+                <td>{{ leave.end_date }}</td>
+
+                <td>{{ leave.reason }}</td>
+
+                <td>
+                    {% if leave.status == 'Pending' %}
+                        <span class="pending">Pending</span>
+                    {% elif leave.status == 'Approved' %}
+                        <span class="approved">Approved</span>
+                    {% elif leave.status == 'Rejected' %}
+                        <span class="rejected">Rejected</span>
+                    {% endif %}
+                </td>
+
+                <td>
+
+                    {% if leave.status == 'Pending' %}
+
+                    <form action="/leaves/approve/{{ leave.id }}"
+                          method="POST"
+                          style="display:inline;">
+
+                        <button type="submit" class="approve-btn">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    <form action="/leaves/reject/{{ leave.id }}"
+                          method="POST"
+                          style="display:inline;">
+
+                        <button type="submit" class="reject-btn">
+                            Reject
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                        Completed
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="8" class="empty">
+                    No leave requests found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

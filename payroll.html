@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payroll Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .add-btn, .back-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .add-btn {
+            background: #6c5ce7;
+        }
+
+        .back-btn {
+            background: #636e72;
+            margin-left: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: gray;
+        }
+
+        .salary {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Payroll Management</h1>
+
+    <a href="/payroll/add" class="add-btn">
+        + Add Payroll
+    </a>
+
+    <a href="/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee Name</th>
+                <th>Basic Salary</th>
+                <th>Allowances</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for payroll in payrolls %}
+
+            <tr>
+                <td>{{ payroll.id }}</td>
+                <td>{{ payroll.name }}</td>
+                <td>₹{{ payroll.basic_salary }}</td>
+                <td>₹{{ payroll.allowances }}</td>
+                <td>₹{{ payroll.deductions }}</td>
+
+                <td class="salary">
+                    ₹{{ payroll.net_salary }}
+                </td>
+
+                <td>{{ payroll.payment_date }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="7" class="empty">
+                    No payroll records found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

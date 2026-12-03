@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Payroll</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+
+        .net-salary {
+            background: #e8f8ee;
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5746d8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Payroll</h1>
+
+    <form action="/payroll/add" method="POST">
+
+        <label>Employee Name</label>
+
+        <select name="employee_id" id="employee_id"
+                onchange="setSalary()" required>
+
+            <option value="">Select Employee</option>
+
+            {% for employee in employees %}
+
+            <option value="{{ employee.id }}"
+                    data-salary="{{ employee.salary or 0 }}">
+
+                {{ employee.name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>Basic Salary</label>
+
+        <input type="number"
+               name="basic_salary"
+               id="basic_salary"
+               step="0.01"
+               min="0"
+               oninput="calculateSalary()"
+               required>
+
+
+        <label>Allowances</label>
+
+        <input type="number"
+               name="allowances"
+               id="allowances"
+               value="0"
+               step="0.01"
+               min="0"
+               oninput="calculateSalary()"
+               required>
+
+
+        <label>Deductions</label>
+
+        <input type="number"
+               name="deductions"
+               id="deductions"
+               value="0"
+               step="0.01"
+               min="0"
+               oninput="calculateSalary()"
+               required>
+
+
+        <label>Net Salary</label>
+
+        <input type="number"
+               id="net_salary"
+               class="net-salary"
+               readonly>
+
+
+        <label>Payment Date</label>
+
+        <input type="date"
+               name="payment_date"
+               required>
+
+
+        <button type="submit">
+            Save Payroll
+        </button>
+
+    </form>
+
+    <a href="/payroll" class="back-btn">
+        ← Back to Payroll
+    </a>
+
+</div>
+
+
+<script>
+
+    function setSalary() {
+
+        let employee = document.getElementById("employee_id");
+
+        let salary = employee.options[
+            employee.selectedIndex
+        ].getAttribute("data-salary");
+
+        document.getElementById("basic_salary").value =
+            salary || 0;
+
+        calculateSalary();
+    }
+
+
+    function calculateSalary() {
+
+        let basic = parseFloat(
+            document.getElementById("basic_salary").value
+        ) || 0;
+
+        let allowances = parseFloat(
+            document.getElementById("allowances").value
+        ) || 0;
+
+        let deductions = parseFloat(
+            document.getElementById("deductions").value
+        ) || 0;
+
+        let net = basic + allowances - deductions;
+
+        document.getElementById("net_salary").value =
+            net.toFixed(2);
+    }
+
+</script>
+
+</body>
+</html>

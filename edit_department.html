@@ -1,0 +1,18 @@
+<form action="/departments/update/{{ department.id }}" method="POST">
+
+    <label>Department Name</label>
+
+    <input
+        type="text"
+        name="department_name"
+        value="{{ department.department_name }}"
+        required
+    >
+
+    <label>Description</label>
+
+    <textarea name="description">{{ department.description or '' }}</textarea>
+
+    <button type="submit">Update Department</button>
+
+</form>
